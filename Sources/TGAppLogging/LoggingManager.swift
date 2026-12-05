@@ -38,6 +38,7 @@ public final class LoggingManager: Sendable {
 
     private let fileWriter: FileLogWriter
 
+    /// Creating the manager installs the log handlers. Until then, messages logged with `AppLog` are dropped.
     public init(configuration: LoggingConfiguration) {
 
         let logLevel: Logger.Level = configuration.isVerbose ? .trace : .info
@@ -61,15 +62,6 @@ public final class LoggingManager: Sendable {
             FileLogHandler(logLevel: logLevel, writer: fileWriter)
         ]
         LogDispatcher.install(Logger(label: "TGAppLogging") { _ in MultiplexLogHandler(handlers) })
-    }
-
-    public func logAppStart(
-        version: String,
-        build: String,
-        deployment: String
-    ) {
-
-        AppLog.info("Started iCaching version \(version) \(deployment), build: \(build)")
     }
 
     /// Copies the application log file to the given URL
